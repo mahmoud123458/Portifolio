@@ -283,7 +283,7 @@ body.cursor-on input,body.cursor-on textarea,body.cursor-on select{cursor:auto}
 <footer class="footer">
   <div class="wrap footer-inner">
     <p>© <span id="year">2026</span> Mahmoud Nabil</p>
-    <p class="lh">Lighthouse, mobile — Performance <b id="lh-perf">measuring</b> · Accessibility <b id="lh-a11y">measuring</b> · Best practices <b id="lh-bp">measuring</b> · SEO <b id="lh-seo">measuring</b> · <a id="lh-report" href="./lighthouse-report.html" target="_blank" rel="noopener">the report</a></p>
+    <p class="lh">Lighthouse, mobile, 19 Dec 2026 — Performance <b id="lh-perf">99</b> · Accessibility <b id="lh-a11y">100</b> · Best practices <b id="lh-bp">100</b> · SEO <b id="lh-seo">100</b> · <a id="lh-report" href="./lighthouse-report.html" target="_blank" rel="noopener">the report</a></p>
     <p>React · TypeScript · built by hand</p>
   </div>
 </footer>
@@ -300,13 +300,14 @@ const IMG = {
 };
 
 const SHOT = {
+  shopco: new URL('./prev-shopco.webp', import.meta.url).href,
   zaptro: new URL('./prev-zaptro.webp', import.meta.url).href,
   cara: new URL('./prev-cara.webp', import.meta.url).href,
   crud: new URL('./prev-crud.webp', import.meta.url).href
 };
 
 const projects = [
-  {i:'01',name:'SHOP.CO',kind:'E-commerce storefront',year:'2026',img:IMG.shopco,live:'https://shop-co-y9c6.vercel.app/',code:'https://github.com/mahmoud123458/SHOP.CO',blurb:'A storefront in Next.js and TypeScript: dynamic product routes, category filters, a cart that survives a refresh, and checkout wired to REST endpoints.',stack:['Next.js','TypeScript','Redux Toolkit','Tailwind']},
+  {i:'01',name:'SHOP.CO',kind:'E-commerce storefront',year:'2026',img:IMG.shopco,shot:SHOT.shopco,live:'https://shop-co-y9c6.vercel.app/',code:'https://github.com/mahmoud123458/SHOP.CO',blurb:'A storefront in Next.js and TypeScript: dynamic product routes, category filters, a cart that survives a refresh, and checkout wired to REST endpoints.',stack:['Next.js','TypeScript','Redux Toolkit','Tailwind']},
   {i:'02',name:'Zaptro',kind:'Product catalogue',year:'2026',img:IMG.zaptro,shot:SHOT.zaptro,live:'https://zaptro-zeta.vercel.app/',code:'https://github.com/mahmoud123458/Zaptro',blurb:'A React and Vite catalogue with fast product filtering and a cart, built to stay quick on a mid-range phone.',stack:['React','Vite','JavaScript']},
   {i:'03',name:'Weather',kind:'Data and interface',year:'2026',img:IMG.weather,live:'https://weather-alpha-blush-20.vercel.app',code:'https://github.com/mahmoud123458/weather',blurb:'A Next.js dashboard on the Meteoblue API: hourly and seven-day forecasts, city search that forgives typos, and a night mode that follows the searched city, not yours.',stack:['Next.js','TypeScript','Meteoblue API']},
   {i:'04',name:'Cara',kind:'Multi-page shop',year:'2025',img:IMG.cara,shot:SHOT.cara,live:'https://cara-e-commerce-mu.vercel.app/',code:'https://github.com/mahmoud123458/Cara_E-commerce',blurb:'A shop in plain HTML, CSS and JavaScript: product pages, cart, checkout and a small admin view, with no framework doing the work.',stack:['HTML','CSS','JavaScript']},
