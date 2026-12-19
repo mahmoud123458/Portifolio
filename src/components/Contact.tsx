@@ -27,9 +27,12 @@ export default function Contact() {
     if (!formData.name || !formData.email || !formData.message) return;
 
     setStatus('sending');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
     try {
       const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json'
@@ -50,6 +53,8 @@ export default function Contact() {
       setFormData({ name: '', email: '', message: '' });
     } catch {
       setStatus('error');
+    } finally {
+      clearTimeout(timer);
     }
   };
 
