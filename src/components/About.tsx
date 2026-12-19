@@ -24,16 +24,16 @@ export default function About() {
             {/* Quick Stats */}
             <div className="grid grid-cols-3 gap-4 pt-6">
               <div className="bg-bg-card border border-border-color rounded-lg p-4 text-center">
-                <div className="text-2xl font-bold text-text-primary mb-1">7+</div>
-                <div className="text-sm text-text-muted">Projects Completed</div>
+                <div className="text-2xl font-bold text-text-primary mb-1">7</div>
+                <div className="text-sm text-text-muted">Deployed Projects</div>
               </div>
               <div className="bg-bg-card border border-border-color rounded-lg p-4 text-center">
-                <div className="text-2xl font-bold text-text-primary mb-1">1+</div>
-                <div className="text-sm text-text-muted">Years Experience</div>
+                <div className="text-2xl font-bold text-text-primary mb-1">3</div>
+                <div className="text-sm text-text-muted">React &amp; Next.js Apps</div>
               </div>
               <div className="bg-bg-card border border-border-color rounded-lg p-4 text-center">
-                <div className="text-2xl font-bold text-text-primary mb-1">100%</div>
-                <div className="text-sm text-text-muted">Client Satisfaction</div>
+                <div className="text-2xl font-bold text-text-primary mb-1">2024</div>
+                <div className="text-sm text-text-muted">CS Graduate, Menoufia</div>
               </div>
             </div>
           </div>
@@ -46,7 +46,7 @@ export default function About() {
                 <div>
                   <p className="font-semibold text-text-primary">Faculty of Computers and Information</p>
                   <p className="text-text-secondary">Menoufia University</p>
-                  <p className="text-sm text-text-muted mt-1">Completed</p>
+                  <p className="text-sm text-text-muted mt-1">Graduated 2024</p>
                 </div>
               </div>
             </div>
