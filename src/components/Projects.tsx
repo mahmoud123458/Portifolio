@@ -88,13 +88,17 @@ export default function Projects() {
 
                 {/* Links */}
                 <div className="flex gap-3">
-                  <a
-                    href={project.liveDemo}
-                    className="flex-1 px-3 py-2 bg-text-primary text-bg-primary rounded font-semibold text-sm hover:bg-text-secondary transition flex items-center justify-center gap-2"
-                  >
-                    <span>Demo</span>
-                    <ExternalLink size={14} />
-                  </a>
+                  {project.liveDemo && project.liveDemo !== '#' && (
+                    <a
+                      href={project.liveDemo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 px-3 py-2 bg-text-primary text-bg-primary rounded font-semibold text-sm hover:bg-text-secondary transition flex items-center justify-center gap-2"
+                    >
+                      <span>Demo</span>
+                      <ExternalLink size={14} />
+                    </a>
+                  )}
                   <a
                     href={project.github}
                     target="_blank"
