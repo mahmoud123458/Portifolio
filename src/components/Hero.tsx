@@ -69,7 +69,7 @@ export default function Hero() {
                 </svg>
               </a>
               <a
-                href="mailto:mahmoud@example.com"
+                href="mailto:mahmoudnabil11112@gmail.com"
                 className="text-text-secondary hover:text-text-primary transition transform hover:scale-110"
                 title="Email"
               >
