@@ -4,16 +4,19 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Mahmoud Nabil — Frontend Developer</title>
-<meta name="description" content="Frontend developer in Egypt working in React, Next.js and TypeScript. Nine builds, code public, most deployed. 2024 Computer Science graduate of Menoufia University." />
+<meta name="description" content="Frontend developer in Egypt working in React, Next.js and TypeScript. Seven builds, code public, most deployed. 2024 Computer Science graduate of Menoufia University." />
 <meta property="og:title" content="Mahmoud Nabil — Frontend Developer" />
 <meta property="og:description" content="React, Next.js and TypeScript. Shipped work, with live demos and public code." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#08080b" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="./font-instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="./font-inter.woff2" as="font" type="font/woff2" crossorigin />
 <style>
-:root{--ink:#08080b;--ink2:#0d0d12;--surface:#12121a;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--text:#f3f2ef;--muted:#9b9baa;--accent:#ff6a3d;--accent-soft:rgba(255,106,61,.14);--serif:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--pad:clamp(1.25rem,5vw,6rem);--max:1280px}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('./font-inter.woff2') format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('./font-instrument-serif.woff2') format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url('./font-instrument-serif-italic.woff2') format('woff2')}
+:root{--ink:#08080b;--ink2:#0d0d12;--surface:#12121a;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--text:#f3f2ef;--muted:#9b9baa;--accent:#ff6a3d;--accent-soft:rgba(255,106,61,.14);--serif:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;--pad:clamp(1.25rem,5vw,6rem);--max:1280px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -77,8 +80,9 @@ img{display:block;max-width:100%}
 .card:hover::before{transform:scaleY(1)}
 .card:hover{border-color:var(--line2);background:rgba(255,255,255,.035)}
 .card-media{position:relative;overflow:hidden;border-radius:2px;aspect-ratio:16/11;background:var(--surface);display:block}
-.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1),filter .5s;filter:saturate(.85) brightness(.92)}
-.card:hover .card-media img{transform:scale(1.06);filter:saturate(1) brightness(1)}
+.card-media .art{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1),filter .5s;filter:saturate(.85) brightness(.92)}
+.card:hover .card-media .art{transform:scale(1.06);filter:saturate(1) brightness(1)}
+.card-media .shot{position:absolute;top:0;left:0;width:100%;height:auto;opacity:0;pointer-events:none;transform:translateY(0)}
 .card-media.empty{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#15151f,#0e0e15);border:1px solid var(--line)}
 .card-media.empty span{font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);color:rgba(255,255,255,.16);letter-spacing:.04em}
 .card-body{display:flex;flex-direction:column;gap:.7rem}
@@ -100,7 +104,7 @@ img{display:block;max-width:100%}
 .fact dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .fact dd{margin:0;font-size:.95rem}
 .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.4rem;margin-top:2.5rem}
-.skill-group h4{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
+.skill-group h3{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
 .skill-group ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.4rem}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);margin-top:clamp(1.5rem,3vw,2.5rem)}
 .field{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
@@ -134,16 +138,35 @@ img{display:block;max-width:100%}
 .card{transition:border-color .35s,background .35s,opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
 .card{transition-delay:0s,0s,var(--d,0ms),var(--d,0ms)}
 .card.in{transition-delay:0s}
-.card-media img{will-change:transform}
+.card-media .art{will-change:transform}
 #cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s ease;background:radial-gradient(circle,rgba(255,106,61,.10),transparent 65%);filter:blur(10px)}
 .hero-grid{transition:transform .1s linear,opacity .1s linear;will-change:transform,opacity}
 .scroll-cue .cue-line{animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
 @media (hover:none){#cursor-glow{display:none}}
 @media(prefers-reduced-motion:reduce){.section-title{opacity:1;transform:none}#cursor-glow{display:none}.hero-grid{transform:none!important;opacity:1!important}}
+/* live previews of the deployed sites, desktop pointers only */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.card-media .shot{transition:opacity .45s ease,transform .45s ease}
+.card:hover .card-media .shot{opacity:1;transform:translateY(var(--shift,0px));transition:opacity .35s ease,transform var(--dur,6s) linear}
+}
+/* cursor */
+#cursor-dot,#cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s;border-radius:50%}
+#cursor-dot{width:5px;height:5px;background:var(--accent)}
+#cursor-ring{width:30px;height:30px;border:1px solid rgba(255,106,61,.55);transition:opacity .3s,width .25s ease,height .25s ease,background .25s ease,border-color .25s ease}
+body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on .card{cursor:none}
+body.cursor-on input,body.cursor-on textarea,body.cursor-on select{cursor:auto}
+#cursor-ring.is-hot{width:54px;height:54px;background:rgba(255,106,61,.09);border-color:rgba(255,106,61,.9)}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#cursor-dot,#cursor-ring{display:none}}
+.footer .lh{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--muted);text-align:center;flex:1 1 22rem}
+.footer .lh b{color:var(--text);font-weight:500}
+.footer .lh a{color:var(--accent);border-bottom:1px solid rgba(255,106,61,.35);padding-bottom:1px}
+.footer .lh a:hover{border-color:var(--accent)}
 </style>
 </head>
 <body>
+<div id="cursor-dot" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a href="#top" class="nav-name">Mahmoud Nabil</a>
@@ -171,6 +194,7 @@ img{display:block;max-width:100%}
       <div class="hero-actions">
         <a class="btn btn-primary" href="#work">See the work <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost" id="cv-link" href="./cv.pdf" download="Mahmoud-Nabil-CV.pdf">Download CV <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M6 12l6 6 6-6M5 20h14"/></svg></a>
       </div>
     </div>
     <div class="hero-portrait">
@@ -222,10 +246,10 @@ img{display:block;max-width:100%}
       </div>
     </div>
     <div class="skill-groups">
-      <div class="skill-group reveal"><h4>Core</h4><ul><li class="chip">JavaScript</li><li class="chip">TypeScript</li><li class="chip">HTML</li><li class="chip">CSS</li></ul></div>
-      <div class="skill-group reveal"><h4>Framework</h4><ul><li class="chip">React</li><li class="chip">Next.js</li><li class="chip">Redux Toolkit</li><li class="chip">TanStack Query</li></ul></div>
-      <div class="skill-group reveal"><h4>Styling</h4><ul><li class="chip">Tailwind CSS</li><li class="chip">SCSS</li><li class="chip">shadcn/ui</li></ul></div>
-      <div class="skill-group reveal"><h4>Tooling</h4><ul><li class="chip">Git</li><li class="chip">Vite</li><li class="chip">REST APIs</li><li class="chip">Vercel</li></ul></div>
+      <div class="skill-group reveal"><h3>Core</h3><ul><li class="chip">JavaScript</li><li class="chip">TypeScript</li><li class="chip">HTML</li><li class="chip">CSS</li></ul></div>
+      <div class="skill-group reveal"><h3>Framework</h3><ul><li class="chip">React</li><li class="chip">Next.js</li><li class="chip">Redux Toolkit</li><li class="chip">TanStack Query</li></ul></div>
+      <div class="skill-group reveal"><h3>Styling</h3><ul><li class="chip">Tailwind CSS</li><li class="chip">SCSS</li><li class="chip">shadcn/ui</li></ul></div>
+      <div class="skill-group reveal"><h3>Tooling</h3><ul><li class="chip">Git</li><li class="chip">Vite</li><li class="chip">REST APIs</li><li class="chip">Vercel</li></ul></div>
     </div>
   </div>
 </section>
@@ -257,7 +281,11 @@ img{display:block;max-width:100%}
 </main>
 
 <footer class="footer">
-  <div class="wrap footer-inner"><p>© <span id="year">2026</span> Mahmoud Nabil</p><p>React · TypeScript · built by hand</p></div>
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Mahmoud Nabil</p>
+    <p class="lh">Lighthouse, mobile — Performance <b id="lh-perf">measuring</b> · Accessibility <b id="lh-a11y">measuring</b> · Best practices <b id="lh-bp">measuring</b> · SEO <b id="lh-seo">measuring</b> · <a id="lh-report" href="./lighthouse-report.html" target="_blank" rel="noopener">the report</a></p>
+    <p>React · TypeScript · built by hand</p>
+  </div>
 </footer>
 
 <script type="module">
@@ -271,12 +299,18 @@ const IMG = {
   collab: new URL('./collab.webp', import.meta.url).href
 };
 
+const SHOT = {
+  zaptro: new URL('./prev-zaptro.webp', import.meta.url).href,
+  cara: new URL('./prev-cara.webp', import.meta.url).href,
+  crud: new URL('./prev-crud.webp', import.meta.url).href
+};
+
 const projects = [
   {i:'01',name:'SHOP.CO',kind:'E-commerce storefront',year:'2026',img:IMG.shopco,live:'https://shop-co-y9c6.vercel.app/',code:'https://github.com/mahmoud123458/SHOP.CO',blurb:'A storefront in Next.js and TypeScript: dynamic product routes, category filters, a cart that survives a refresh, and checkout wired to REST endpoints.',stack:['Next.js','TypeScript','Redux Toolkit','Tailwind']},
-  {i:'02',name:'Zaptro',kind:'Product catalogue',year:'2026',img:IMG.zaptro,live:'https://zaptro-zeta.vercel.app/',code:'https://github.com/mahmoud123458/Zaptro',blurb:'A React and Vite catalogue with fast product filtering and a cart, built to stay quick on a mid-range phone.',stack:['React','Vite','JavaScript']},
+  {i:'02',name:'Zaptro',kind:'Product catalogue',year:'2026',img:IMG.zaptro,shot:SHOT.zaptro,live:'https://zaptro-zeta.vercel.app/',code:'https://github.com/mahmoud123458/Zaptro',blurb:'A React and Vite catalogue with fast product filtering and a cart, built to stay quick on a mid-range phone.',stack:['React','Vite','JavaScript']},
   {i:'03',name:'Weather',kind:'Data and interface',year:'2026',img:IMG.weather,live:'https://weather-alpha-blush-20.vercel.app',code:'https://github.com/mahmoud123458/weather',blurb:'A Next.js dashboard on the Meteoblue API: hourly and seven-day forecasts, city search that forgives typos, and a night mode that follows the searched city, not yours.',stack:['Next.js','TypeScript','Meteoblue API']},
-  {i:'04',name:'Cara',kind:'Multi-page shop',year:'2025',img:IMG.cara,live:'https://cara-e-commerce-mu.vercel.app/',code:'https://github.com/mahmoud123458/Cara_E-commerce',blurb:'A shop in plain HTML, CSS and JavaScript: product pages, cart, checkout and a small admin view, with no framework doing the work.',stack:['HTML','CSS','JavaScript']},
-  {i:'05',name:'CRUD System',kind:'Interface logic',year:'2025',img:IMG.crud,live:'https://crud-system-tau-two.vercel.app/',code:'https://github.com/mahmoud123458/CRUD-System',blurb:'A records manager with validation, edit and delete flows, and local storage so the data is still there after a reload.',stack:['JavaScript','SCSS','LocalStorage']},
+  {i:'04',name:'Cara',kind:'Multi-page shop',year:'2025',img:IMG.cara,shot:SHOT.cara,live:'https://cara-e-commerce-mu.vercel.app/',code:'https://github.com/mahmoud123458/Cara_E-commerce',blurb:'A shop in plain HTML, CSS and JavaScript: product pages, cart, checkout and a small admin view, with no framework doing the work.',stack:['HTML','CSS','JavaScript']},
+  {i:'05',name:'CRUD System',kind:'Interface logic',year:'2025',img:IMG.crud,shot:SHOT.crud,live:'https://crud-system-tau-two.vercel.app/',code:'https://github.com/mahmoud123458/CRUD-System',blurb:'A records manager with validation, edit and delete flows, and local storage so the data is still there after a reload.',stack:['JavaScript','SCSS','LocalStorage']},
   {i:'06',name:'Coffee House',kind:'Responsive layout',year:'2025',img:IMG.coffee,code:'https://github.com/mahmoud123458/Responsive-Coffee-website',blurb:'A single-page site built around scroll rhythm and a layout that holds together from a small phone to a wide screen.',stack:['HTML','SCSS','JavaScript']},
   {i:'07',name:'CollabSpace',kind:'Project workspace UI',year:'2026',img:IMG.collab,code:'https://github.com/mahmoud123458/CollabSpace',blurb:'A workspace interface for projects, tasks and boards: state kept in one place, components reused across views.',stack:['React','TypeScript','Tailwind']}
 ];
@@ -285,7 +319,8 @@ const list = document.getElementById('work-list');
 list.innerHTML = projects.map((p, idx) => `
   <article class="card" data-tilt style="--d:${Math.min(idx * 60, 300)}ms">
     <a class="card-media" href="${p.live || p.code}" target="_blank" rel="noopener" aria-label="Open ${p.name}">
-      <img src="${p.img}" alt="${p.name} artwork" loading="lazy" width="640" height="427" data-parallax />
+      <img class="art" src="${p.img}" alt="${p.name} artwork" loading="lazy" width="640" height="427" data-parallax />
+      ${p.shot ? `<img class="shot" data-src="${p.shot}" alt="" aria-hidden="true" width="900" height="1547" decoding="async" />` : ''}
     </a>
     <div class="card-body">
       <div class="card-top"><span class="card-index">${p.i}</span><h3 class="card-name">${p.name}</h3><span class="card-kind">${p.kind} · ${p.year}</span></div>
@@ -415,6 +450,56 @@ form.addEventListener('submit', async (e) => {
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+/* hover previews: pull the live-site capture only when a card is first hovered */
+if (fine && !reduce) {
+  const fitShot = (shot, media) => {
+    if (!shot.naturalWidth) return;
+    const scale = media.clientWidth / shot.naturalWidth;
+    const shift = Math.max(0, shot.naturalHeight * scale - media.clientHeight);
+    shot.style.setProperty('--shift', '-' + shift.toFixed(0) + 'px');
+    shot.style.setProperty('--dur', Math.min(9, Math.max(3, shift / 85)).toFixed(1) + 's');
+  };
+  document.querySelectorAll('.card').forEach((card) => {
+    const shot = card.querySelector('.shot');
+    if (!shot) return;
+    const media = shot.parentElement;
+    card.addEventListener('pointerenter', () => {
+      if (!shot.getAttribute('src')) {
+        shot.addEventListener('load', () => fitShot(shot, media), { once: true });
+        shot.src = shot.dataset.src;
+      } else fitShot(shot, media);
+    });
+  });
+}
+
+/* cursor: a small dot that tracks exactly and a ring that trails it */
+if (fine && !reduce) {
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  if (dot && ring) {
+    let x = window.innerWidth / 2, y = window.innerHeight / 2, rx = x, ry = y, live = false;
+    const place = (el, px, py) => { el.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) translate(-50%,-50%)'; };
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      x = e.clientX; y = e.clientY;
+      if (!live) { live = true; rx = x; ry = y; document.body.classList.add('cursor-on'); dot.style.opacity = '1'; ring.style.opacity = '1'; }
+      place(dot, x, y);
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => { live = false; dot.style.opacity = '0'; ring.style.opacity = '0'; document.body.classList.remove('cursor-on'); });
+    (function trail() {
+      rx += (x - rx) * 0.16; ry += (y - ry) * 0.16;
+      place(ring, rx, ry);
+      requestAnimationFrame(trail);
+    })();
+    document.addEventListener('pointerover', (e) => {
+      if (e.target.closest('a,button,.card,input,textarea')) ring.classList.add('is-hot');
+    });
+    document.addEventListener('pointerout', (e) => {
+      if (e.target.closest('a,button,.card,input,textarea')) ring.classList.remove('is-hot');
+    });
+  }
+}
 
 </script>
 </body>
