@@ -2,9 +2,6 @@ import { useState } from 'react';
 import { Mail, Github, Linkedin } from 'lucide-react';
 
 const CONTACT_EMAIL = 'mahmoudnabil11112@gmail.com';
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
-
-type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -12,7 +9,7 @@ export default function Contact() {
     email: '',
     message: ''
   });
-  const [status, setStatus] = useState<Status>('idle');
+  const [opened, setOpened] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -22,45 +19,20 @@ export default function Contact() {
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const buildMailto = () =>
+    `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      `Portfolio message from ${formData.name || 'a visitor'}`
+    )}&body=${encodeURIComponent(
+      `${formData.message}\n\n${formData.name}\n${formData.email}`
+    )}`;
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
-    setStatus('sending');
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
-    try {
-      const response = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        signal: controller.signal,
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          _subject: `Portfolio message from ${formData.name}`,
-          _template: 'table',
-          _captcha: 'false'
-        })
-      });
-
-      if (!response.ok) throw new Error('Request failed');
-
-      setStatus('sent');
-      setFormData({ name: '', email: '', message: '' });
-    } catch {
-      setStatus('error');
-    } finally {
-      clearTimeout(timer);
-    }
+    window.location.href = buildMailto();
+    setOpened(true);
   };
-
-  const mailtoFallback = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    'Message from your portfolio'
-  )}&body=${encodeURIComponent(`${formData.message}\n\n${formData.name} - ${formData.email}`)}`;
 
   return (
     <section id="contact" className="py-20 px-6 bg-bg-primary">
@@ -126,23 +98,20 @@ export default function Contact() {
 
               <button
                 type="submit"
-                disabled={status === 'sending'}
-                className="w-full px-6 py-3 bg-text-primary text-bg-primary rounded-lg font-semibold hover:bg-text-secondary transition disabled:opacity-60"
+                className="w-full px-6 py-3 bg-text-primary text-bg-primary rounded-lg font-semibold hover:bg-text-secondary transition"
               >
-                {status === 'sending' ? 'Sending...' : status === 'sent' ? 'Message Sent! ✓' : 'Send Message'}
+                Send Message
               </button>
 
-              {status === 'sent' && (
-                <p className="text-center text-green-400 text-sm">
-                  Thank you for reaching out! I'll get back to you soon.
-                </p>
-              )}
+              <p className="text-center text-sm text-text-secondary">
+                This opens your email app with the message ready to send.
+              </p>
 
-              {status === 'error' && (
+              {opened && (
                 <p className="text-center text-sm text-text-secondary">
-                  The form could not send right now.{' '}
-                  <a href={mailtoFallback} className="text-text-primary underline">
-                    Email me directly instead
+                  If nothing opened, email me directly at{' '}
+                  <a href={buildMailto()} className="text-text-primary underline">
+                    {CONTACT_EMAIL}
                   </a>
                   .
                 </p>
