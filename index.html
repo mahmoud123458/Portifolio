@@ -306,6 +306,13 @@ const SHOT = {
   crud: new URL('./prev-crud.webp', import.meta.url).href
 };
 
+const CV_URL = new URL('./cv.pdf', import.meta.url).href;
+const REPORT_URL = new URL('./lighthouse-report.html', import.meta.url).href;
+const cvLink = document.getElementById('cv-link');
+const lhLink = document.getElementById('lh-report');
+if (cvLink) cvLink.href = CV_URL;
+if (lhLink) lhLink.href = REPORT_URL;
+
 const projects = [
   {i:'01',name:'SHOP.CO',kind:'E-commerce storefront',year:'2026',img:IMG.shopco,shot:SHOT.shopco,live:'https://shop-co-y9c6.vercel.app/',code:'https://github.com/mahmoud123458/SHOP.CO',blurb:'A storefront in Next.js and TypeScript: dynamic product routes, category filters, a cart that survives a refresh, and checkout wired to REST endpoints.',stack:['Next.js','TypeScript','Redux Toolkit','Tailwind']},
   {i:'02',name:'Zaptro',kind:'Product catalogue',year:'2026',img:IMG.zaptro,shot:SHOT.zaptro,live:'https://zaptro-zeta.vercel.app/',code:'https://github.com/mahmoud123458/Zaptro',blurb:'A React and Vite catalogue with fast product filtering and a cart, built to stay quick on a mid-range phone.',stack:['React','Vite','JavaScript']},
