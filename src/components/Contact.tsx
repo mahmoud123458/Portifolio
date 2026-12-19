@@ -1,13 +1,18 @@
 import { useState } from 'react';
 import { Mail, Github, Linkedin } from 'lucide-react';
 
+const CONTACT_EMAIL = 'mahmoudnabil11112@gmail.com';
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: ''
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -17,21 +22,40 @@ export default function Contact() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Basic validation
-    if (formData.name && formData.email && formData.message) {
-      // Simulate form submission
-      console.log('Form submitted:', formData);
-      setSubmitted(true);
-      
-      // Reset form after 3 seconds
-      setTimeout(() => {
-        setFormData({ name: '', email: '', message: '' });
-        setSubmitted(false);
-      }, 3000);
+    if (!formData.name || !formData.email || !formData.message) return;
+
+    setStatus('sending');
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `Portfolio message from ${formData.name}`,
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+
+      if (!response.ok) throw new Error('Request failed');
+
+      setStatus('sent');
+      setFormData({ name: '', email: '', message: '' });
+    } catch {
+      setStatus('error');
     }
   };
+
+  const mailtoFallback = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    'Message from your portfolio'
+  )}&body=${encodeURIComponent(`${formData.message}\n\n${formData.name} - ${formData.email}`)}`;
 
   return (
     <section id="contact" className="py-20 px-6 bg-bg-primary">
@@ -97,14 +121,25 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="w-full px-6 py-3 bg-text-primary text-bg-primary rounded-lg font-semibold hover:bg-text-secondary transition"
+                disabled={status === 'sending'}
+                className="w-full px-6 py-3 bg-text-primary text-bg-primary rounded-lg font-semibold hover:bg-text-secondary transition disabled:opacity-60"
               >
-                {submitted ? 'Message Sent! ✓' : 'Send Message'}
+                {status === 'sending' ? 'Sending...' : status === 'sent' ? 'Message Sent! ✓' : 'Send Message'}
               </button>
 
-              {submitted && (
+              {status === 'sent' && (
                 <p className="text-center text-green-400 text-sm">
                   Thank you for reaching out! I'll get back to you soon.
+                </p>
+              )}
+
+              {status === 'error' && (
+                <p className="text-center text-sm text-text-secondary">
+                  The form could not send right now.{' '}
+                  <a href={mailtoFallback} className="text-text-primary underline">
+                    Email me directly instead
+                  </a>
+                  .
                 </p>
               )}
             </form>
@@ -120,10 +155,10 @@ export default function Contact() {
               <div>
                 <h3 className="text-text-primary font-semibold mb-1">Email</h3>
                 <a
-                  href="mailto:mahmoudnabil11112@gmail.com"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="text-text-secondary hover:text-text-primary transition"
                 >
-                  mahmoudnabil11112@gmail.com
+                  {CONTACT_EMAIL}
                 </a>
               </div>
             </div>
