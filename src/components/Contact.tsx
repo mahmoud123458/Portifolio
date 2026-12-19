@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { Mail, Github, Linkedin } from 'lucide-react';
 
 const CONTACT_EMAIL = 'mahmoudnabil11112@gmail.com';
+const WEB3FORMS_KEY = '87803abe-26bc-4391-b256-583287d7e916';
+
+type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -9,7 +12,7 @@ export default function Contact() {
     email: '',
     message: ''
   });
-  const [opened, setOpened] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -26,12 +29,43 @@ export default function Contact() {
       `${formData.message}\n\n${formData.name}\n${formData.email}`
     )}`;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
-    window.location.href = buildMailto();
-    setOpened(true);
+    setStatus('sending');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: `Portfolio message from ${formData.name}`,
+          from_name: 'Portfolio contact form',
+          botcheck: false
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.message || 'Send failed');
+
+      setStatus('sent');
+      setFormData({ name: '', email: '', message: '' });
+    } catch {
+      setStatus('error');
+    } finally {
+      clearTimeout(timer);
+    }
   };
 
   return (
@@ -98,18 +132,21 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="w-full px-6 py-3 bg-text-primary text-bg-primary rounded-lg font-semibold hover:bg-text-secondary transition"
+                disabled={status === 'sending'}
+                className="w-full px-6 py-3 bg-text-primary text-bg-primary rounded-lg font-semibold hover:bg-text-secondary transition disabled:opacity-60"
               >
-                Send Message
+                {status === 'sending' ? 'Sending...' : status === 'sent' ? 'Message Sent ✓' : 'Send Message'}
               </button>
 
-              <p className="text-center text-sm text-text-secondary">
-                This opens your email app with the message ready to send.
-              </p>
+              {status === 'sent' && (
+                <p className="text-center text-green-400 text-sm">
+                  Thank you for reaching out. I'll get back to you soon.
+                </p>
+              )}
 
-              {opened && (
+              {status === 'error' && (
                 <p className="text-center text-sm text-text-secondary">
-                  If nothing opened, email me directly at{' '}
+                  That did not send. Email me directly at{' '}
                   <a href={buildMailto()} className="text-text-primary underline">
                     {CONTACT_EMAIL}
                   </a>
